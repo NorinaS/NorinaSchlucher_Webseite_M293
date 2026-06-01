@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!--  Schriftart -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+
+  <title>Norina Schluchter – Portfolio</title>
+    <link rel="icon" type="image/x-icon" href="Favicon/favicon.ico">
+</head>
+<body>
+
+<!-- HEADER -->
+<div id="header"></div>
+<script>
+fetch("header.html")
+  .then(res => res.text())
+  .then(data => {
+    document.getElementById("header").innerHTML = data;
+    const current = window.location.pathname.split("/").pop();
+    document.querySelectorAll("#header nav a").forEach(link => {
+      if (link.getAttribute("href") === current || (current === "" && link.getAttribute("href") === "home.html")) {
+        link.classList.add("active");
+      }
+    });
+  });
+</script>
+
+<main>
+    <section class="portfolio-section">
+        <h2>Portfolio:</h2>
+        <div class="portfolio-container">
+
+            <!-- Java Projekt -->
+            <article class="portfolio-card">                 
+                <img src="Bilder_Portfolio/Java-EscapeRoom.png" alt="Screenshot Java Escape Room Projekt" class="portfolio-bild portfolio-bild-quadrat" loading="lazy">
+                <h3>Java Projekt</h3>
+                <p>Mein aktuelles Projekt in Java ist ein Escape Room, an dem ich gerade arbeite. Es macht mir viel Spass, weil ich verschiedene Rätsel und Briefe erstellen kann. Die Spieler müssen Hinweise lösen, um weiterzukommen. Dabei lerne ich viel über Programmierung und logisches Denken.</p>
+            </article>
+
+            <!-- Webseite Projekt -->
+            <article class="portfolio-card">
+                <img src="Bilder_Portfolio/HTML_CSS.png" alt="Screenshot HTML CSS Projekt" class="portfolio-bild portfolio-bild-breit" loading="lazy">
+                <h3>Webseite Projekt</h3>
+                <p>In einem Webseitenprojekt habe ich eine kleine Galerie-Webseite über meine Bilder erstellt. Ich habe gelernt, wie man mit HTML und CSS eine Webseite gestaltet. Mir hat es gefallen, meine eigenen Bilder übersichtlich darzustellen. So konnte ich meine Kreativität und meine technischen Fähigkeiten verbessern.</p>
+            </article>
+
+            <!-- C- Projekt -->
+            <article class="portfolio-card">
+                <video class="portfolio-bild portfolio-bild-quadrat" controls muted loop preload="metadata">
+                    <source src="Bilder_Portfolio/C-Projekt-Video.mp4" type="video/mp4">
+                     Ihr Browser unterstützt kein Video-Tag.
+                </video>
+                    <h3>C- Projekt</h3>
+                    <p>In der Programmiersprache C habe ich ein Spiel mit einer Matrix von 64x64 Feldern programmiert. Darin bewegt sich eine Figur wie Pac-Man oder Pac-Girl durch das Spielfeld. Es gibt verschiedene Fressmonster und Steuerungen mit Buttons. Dieses Projekt hat mir geholfen, die Grundlagen von C besser zu verstehen.</p>
+            </article>
+
+        </div>
+    </section>
+</main>
+
+
+
+<!-- FOOTER -->
+<div id="footer"></div>
+<script>
+fetch("footer.html")
+  .then(res => res.text())
+  .then(data => {
+    document.getElementById("footer").innerHTML = data;
+  });
+</script>
+
+</body>
+</html>

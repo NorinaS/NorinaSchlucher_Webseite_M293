@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!--  Schriftart -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+    <title>Norina Schluchter – Über mich</title>
+    <link rel="icon" type="image/x-icon" href="Favicon/favicon.ico">
+</head>
+<body>
+
+<!-- HEADER -->
+<div id="header"></div>
+<script>
+fetch("header.html")
+  .then(res => res.text())
+  .then(data => {
+    document.getElementById("header").innerHTML = data;
+    const current = window.location.pathname.split("/").pop();
+    document.querySelectorAll("#header nav a").forEach(link => {
+      if (link.getAttribute("href") === current || (current === "" && link.getAttribute("href") === "home.html")) {
+        link.classList.add("active");
+      }
+    });
+  });
+</script>
+
+<main>
+<section class="about-section">
+
+    <h2 class="about-title">Über mich:</h2>
+
+    <div class="about-content">
+
+      <div class="about-image">
+        <img src="Bilder_UeberMich/Screenshot 2026-05-18 092005.png" alt="Portrait von Norina Schluchter" loading="lazy">
+      </div>
+
+        <div class="about-text">
+            <p>Ich heisse Norina Schluchter, bin 16 Jahre alt und lebe im Kanton Thurgau. Aktuell mache ich meine Ausbildung als Informatikerin EFZ Fachrichtung Applikationsentwicklung bei Abraxas.            </p>
+            <p>Schon früh habe ich gemerkt, dass mich Computer, Technik und Coding besonders interessieren. Mir gefällt es, Probleme mit Logik zu lösen und Programme so lange zu verbessern, bis sie zuverlässig funktionieren. In meinem Beruf kann ich kreativ sein, strukturiert arbeiten und jeden Tag etwas Neues lernen.            </p>
+            <p>In meiner Freizeit treibe ich gerne Sport und bin viel in der Natur unterwegs. Ausserdem interessiert mich das Sportschiessen, weil es Konzentration, Ruhe und Präzision erfordert – Fähigkeiten, die mir auch in der Informatik helfen.            </p>
+            <p>Mit meiner Ausbildung als Applikationsentwicklerin möchte ich mir ein solides Fundament in der Softwareentwicklung aufbauen und mich Schritt für Schritt weiterentwickeln. Mein Ziel ist es, später an spannenden Projekten mitzuarbeiten und Lösungen zu entwickeln, die anderen Menschen den Alltag erleichtern.</p>
+            
+            <p><strong>Berufliche Laufbahn:</strong></p>
+           <!-- ul für Listen -->
+          <ul>
+            <li>2014–2025: Obligatorische Schule, KIGA, Primar- und Sekundarstufe</li>
+            <li>2025–2029: Ausbildung als Informatikerin EFZ Applikationsentwicklung bei Abraxas</li>
+          </ul>
+      </div>
+
+    </div>
+
+    </section>
+</main>
+
+<!-- FOOTER -->
+<div id="footer"></div>
+<script>
+fetch("footer.html")
+  .then(res => res.text())
+  .then(data => {
+    document.getElementById("footer").innerHTML = data;
+  });
+</script>
+
+</body>
+</html>

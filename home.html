@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!--  Schriftart -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+    <title>Norina Schluchter - Startseite</title>
+    <link rel="icon" type="image/x-icon" href="Favicon/favicon.ico">
+</head>
+<body>
+
+<div id="header"></div>
+
+<script>
+fetch("header.html")
+  .then(res => res.text())
+  .then(data => {
+    document.getElementById("header").innerHTML = data;
+    const current = window.location.pathname.split("/").pop();
+    document.querySelectorAll("#header nav a").forEach(link => {
+      if (link.getAttribute("href") === current || (current === "" && link.getAttribute("href") === "home.html")) {
+        link.classList.add("active");
+      }
+    });
+  });
+</script>
+
+
+<main>
+    <section class="content">
+        
+      <div class="left-img-div">
+        <img src="Bilder_Home/portraitHome.png" alt="Profilbild" class="left-img" loading="lazy">
+      </div>
+
+     <div class="quote-div">
+      <blockquote class="quote">
+        Erfolg kommt nicht zu denen, die warten –
+        sondern zu denen, die nicht aufhören.
+      </blockquote>
+     </div>
+
+      <div class="right-img-div">
+        <img src="Bilder_Home/arbeitsbildHome.png" alt="Arbeitsbild" class="right-img" loading="lazy">
+      </div>
+
+    </section>
+</main>
+
+
+    <div id="footer"></div>
+    
+<!-- FOOTER -->
+<script>
+fetch("footer.html")
+  .then(res => res.text())
+  .then(data => {
+    document.getElementById("footer").innerHTML = data;
+  });
+</script>
+
+</body>
+</html>

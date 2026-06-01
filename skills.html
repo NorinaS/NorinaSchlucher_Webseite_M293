@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!--  Schriftart -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+    <title>Norina Schluchter – Skills</title>
+    <link rel="icon" type="image/x-icon" href="Favicon/favicon.ico">
+</head>
+<body>
+
+<!-- HEADER -->
+<div id="header"></div>
+<script>
+fetch("header.html")
+  .then(res => res.text())
+  .then(data => {
+    document.getElementById("header").innerHTML = data;
+    const current = window.location.pathname.split("/").pop();
+    document.querySelectorAll("#header nav a").forEach(link => {
+      if (link.getAttribute("href") === current || (current === "" && link.getAttribute("href") === "home.html")) {
+        link.classList.add("active");
+      }
+    });
+  });
+</script>
+
+    <main>
+        <section class="skills-section">
+            <h2>Skills:</h2>
+
+            <div class="skills-container">
+                <!-- Java (2 von 3 Sternen)-->
+                <div class="skill-card">
+                    <div class="skill-logo-row">
+                        <img src="Bilder_Skills/java.png" alt="Java Logo" class="skill-logo" loading="lazy">
+                    </div>
+                    <h3>Java</h3>
+                    <p>Derzeit befasse ich mich aktiv mit Java und den Grundlagen der objektorientierten Programmierung. Ich lerne, wie man Code sinnvoll in Klassen und Objekte strukturiert, und baue dabei Schritt für Schritt ein solides Fundament auf. Es ist ein Bereich, der mich herausfordert, aber gleichzeitig sehr motiviert.</p>
+                    <!-- aria-label: Screenreader liest "2 von 3 Sternen" vor -->
+                        <div class="skill-stars" aria-label="Bewertung: 2 von 3 Sternen">
+                            <svg class="star filled" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg class="star filled" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg class="star"        viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        </div>
+                    </div>
+
+                <!-- HTML / CSS (2 von 3 Sternen) -->
+                <div class="skill-card">
+                    <div class="skill-logo-row">
+                        <img src="Bilder_Skills/html-5.png" alt="HTML Logo" class="skill-logo" loading="lazy">
+                        <img src="Bilder_Skills/css-3 (1).png" alt="CSS Logo" class="skill-logo" loading="lazy">
+                    </div>
+                    <h3>HTML / CSS</h3>
+                    <p>Im Bereich HTML & CSS fühle ich mich bereits wohler. Hier verfüge ich über solide Grundkenntnisse und kann einfache Webseiten strukturieren und gestalten. Das visuelle Arbeiten mit CSS macht mir besonders Freude und hat mein Interesse an der Webentwicklung geweckt.</p>
+                        <div class="skill-stars" aria-label="Bewertung: 2 von 3 Sternen">
+                            <svg class="star filled" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg class="star filled" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg class="star"        viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        </div>
+                    </div>
+
+                <!-- SQL (1 von 3 Sternen) -->
+                <div class="skill-card">
+                    <div class="skill-logo-row">
+                        <img src="Bilder_Skills/sql-server.png" alt="SQL Logo" class="skill-logo" loading="lazy">
+                    </div>
+                    <h3>SQL</h3>
+                    <p>Mit SQL habe ich ebenfalls erste Berührungspunkte gehabt. Ich kenne die grundlegenden Konzepte von Datenbankabfragen und arbeite daran, mein Verständnis in diesem Bereich weiter zu vertiefen.</p>
+                        <div class="skill-stars" aria-label="Bewertung: 1 von 3 Sternen">
+                            <svg class="star filled" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        </div>
+                    </div>
+
+            </div>
+        </section>
+    </main>
+
+<!-- FOOTER -->
+<div id="footer"></div>
+<script>
+fetch("footer.html")
+  .then(res => res.text())
+  .then(data => {
+    document.getElementById("footer").innerHTML = data;
+  });
+</script>
+
+</body>
+</html>

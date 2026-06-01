@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!--  Schriftart -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+
+    <title>Norina Schluchter – Kontakt</title>
+    <link rel="icon" type="image/x-icon" href="Favicon/favicon.ico">
+</head>
+<body>
+ 
+    <div id="header"></div>
+<!-- HEADER -->
+<script>
+fetch("header.html")
+  .then(res => res.text())
+  .then(data => {
+    document.getElementById("header").innerHTML = data;
+    const current = window.location.pathname.split("/").pop();
+    document.querySelectorAll("#header nav a").forEach(link => {
+      if (link.getAttribute("href") === current || (current === "" && link.getAttribute("href") === "home.html")) {
+        link.classList.add("active");
+      }
+    });
+  });
+</script>
+
+<main>
+  <section class="contact-section">
+
+    <h2>Ihre Anfrage:</h2>
+
+    <!-- onsubmit -->
+    <form class="contact-form" onsubmit="formularAbsenden(event)">
+
+      <!--  Pflichtfeldern -->
+      <div class="form-group">
+        <label for="name">Name, Vorname:*</label>
+        <input class="contact-input" type="text" id="name" name="name" required autocomplete="name">
+      </div>
+
+      <div class="form-group">
+        <label for="email">E-Mail:*</label>
+        <!-- Browser prüft automatisch ob E-Mail-Format korrekt ist -->
+        <input class="contact-input" type="email" id="email" name="email" required autocomplete="email">
+      </div>
+
+      <div class="form-group">
+        <label for="telefon">Telefon:</label>
+        <input class="contact-input" type="tel" id="telefon" name="telefon" autocomplete="tel">
+      </div>
+
+      <div class="form-group">
+        <label for="adresse">Adresse:</label>
+        <input class="contact-input" type="text" id="adresse" name="adresse" autocomplete="street-address">
+      </div>
+
+      <div class="form-group">
+        <label for="nachricht">Nachricht:</label>
+        <textarea class="contact-input" id="nachricht" name="nachricht"></textarea>
+      </div>
+
+      <!-- Submit-Button -->
+      <button type="submit" class="btn-submit">Absenden</button>
+
+    </form>
+
+    <!-- Erfolgsmeldung – nach Absendung -->
+    <p id="erfolgs-meldung" class="form-success">
+      ✓ Danke für deine Nachricht! Ich melde mich bald bei dir.
+    </p>
+
+  </section>
+</main>
+
+    <div id="footer"></div>
+<!-- FOOTER -->
+<script>
+fetch("footer.html")
+  .then(res => res.text())
+  .then(data => {
+    document.getElementById("footer").innerHTML = data;
+  });
+
+function formularAbsenden(event) {
+  event.preventDefault();  // Verhindert Neuladen der Seite
+  document.getElementById("erfolgs-meldung").style.display = "block";
+  event.target.reset();    // Formular leeren
+  setTimeout(() => {
+    document.getElementById("erfolgs-meldung").style.display = "none";
+  }, 5000);
+}  
+</script>
+
+</body>
+</html>
